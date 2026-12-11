@@ -1,1 +1,12 @@
-Install with sudo ./install.bash
+Zsh
+---
+
+Run ./install.zsh from this repository as your own user. The installer
+creates ~/.zprofile and ~/.zshrc as symlinks to the repository files.
+You can rerun it safely. If either path already contains a conflicting
+file or symlink, move it aside before running the installer.
+
+Bash
+----
+
+Install with sudo ./install.bash.
