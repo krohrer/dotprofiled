@@ -25,8 +25,8 @@ export CLICOLOR=1
 
 # Colored ls in GNU *nix (use GNU fileutils from MacPorts for OS X):
 # I like COLORS! (May not be supported on all systems)
-eval `gdircolors -b ~/.profile.d/DIR_COLORS`
-alias ls="gls --color=auto"
+# eval `gdircolors -b ~/.profile.d/DIR_COLORS`
+# alias ls="gls --color=auto"
 export GREP_OPTIONS="--color"
 
 # OCAML
@@ -66,11 +66,13 @@ alias gff="git diff"
 
 alias x11="open -a X11 && export DISPLAY=:0.0"
 
-##
-# Your previous /Users/krohrer/.profile file was backed up as /Users/krohrer/.profile.macports-saved_2014-01-25_at_22:34:53
-##
+# HOMEBREW
+##############################################################################
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# MacPorts Installer addition on 2014-01-25_at_22:34:53: adding an appropriate PATH variable for use with MacPorts.
-export PATH=/opt/local/bin:/opt/local/sbin:$PATH
-# Finished adapting your PATH environment variable for use with MacPorts.
+# OPAM
+##############################################################################
+test -r /Users/krohrer/.opam/opam-init/init.sh && . /Users/krohrer/.opam/opam-init/init.sh > /dev/null 2> /dev/null || true
 
+# Added by swiftly
+. '/Users/krohrer/.swiftly/env.sh'
