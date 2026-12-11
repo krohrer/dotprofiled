@@ -7,10 +7,15 @@ then
     export PATH=/opt/local/bin:/opt/local/sbin:$PATH
 fi
 
+# Setting environment for Opam (OCaml package manager)
+which opam && eval `opam config env`
+
 # RSync stuff
 export RSYNC_RSH=$(which ssh)
 
 export DISPLAY=:0.0
+
+export LANG="en_US.UTF-8"
 
 # COLORED OUTPUT
 ##############################################################################
@@ -61,4 +66,11 @@ alias gff="git diff"
 
 alias x11="open -a X11 && export DISPLAY=:0.0"
 
+##
+# Your previous /Users/krohrer/.profile file was backed up as /Users/krohrer/.profile.macports-saved_2014-01-25_at_22:34:53
+##
+
+# MacPorts Installer addition on 2014-01-25_at_22:34:53: adding an appropriate PATH variable for use with MacPorts.
+export PATH=/opt/local/bin:/opt/local/sbin:$PATH
+# Finished adapting your PATH environment variable for use with MacPorts.
 
