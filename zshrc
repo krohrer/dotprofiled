@@ -37,12 +37,12 @@ if [[ $TERM != dumb ]]; then
         local identity="  [%n@%M $CPUTYPE] : "
         local timestamp='[%D{%Y-%m-%d %H:%M:%S}]'
         local directory='%1~'
-        local visible padding vcs_info_msg_0_
+        local visible padding vcs_info_msg_0_ branch directory_display
         local -i width=$(( COLUMNS - 1 ))
         local -i left_width=$width
 
         if vcs_info; then
-            directory+=${vcs_info_msg_0_//\%/%%}
+            branch=${vcs_info_msg_0_//\%/%%}
         fi
 
         if (( width > 25 )); then
@@ -58,14 +58,15 @@ if [[ $TERM != dumb ]]; then
         fi
         local -i directory_width=$(( left_width - ${(m)#visible} ))
         if (( directory_width > 0 )); then
-            directory="%${directory_width}<…<${directory}%<<"
+            directory_display="%${directory_width}<…<${directory}%F{cyan}${branch}%<<"
+            directory="%${directory_width}<…<${directory}${branch}%<<"
         else
             directory=''
         fi
 
         visible=${(%):-${identity}${directory}${timestamp}}
         printf -v padding '%*s' "$(( width > ${(m)#visible} ? width - ${(m)#visible} : 0 ))" ''
-        print -r -- "%K{blue}%B%F{white}${identity}%F{green}${directory}%F{white}${padding}${timestamp}"$'%{\e[K%}%f%b%k'
+        print -r -- "%K{blue}%B%F{white}${identity}%F{green}${directory_display}%F{white}${padding}${timestamp}"$'%{\e[K%}%f%b%k'
     }
 
     PROMPT='$(prompt_header)'$'\n]] '
