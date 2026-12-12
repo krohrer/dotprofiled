@@ -24,3 +24,49 @@ alias gff='git diff'
 
 # Enable color in macOS ls.
 export CLICOLOR=1
+
+# Blue status line above the command input.
+if [[ $TERM != dumb ]]; then
+    setopt prompt_subst
+    autoload -Uz vcs_info
+    zstyle ':vcs_info:*' enable git
+    zstyle ':vcs_info:git:*' formats ' (%b)'
+    zstyle ':vcs_info:git:*' actionformats ' (%b)'
+
+    function prompt_header() {
+        local identity="  [%n@%M $CPUTYPE] : "
+        local timestamp='[%D{%Y-%m-%d %H:%M:%S}]'
+        local directory='%1~'
+        local visible padding vcs_info_msg_0_
+        local -i width=$(( COLUMNS - 1 ))
+        local -i left_width=$width
+
+        if vcs_info; then
+            directory+=${vcs_info_msg_0_//\%/%%}
+        fi
+
+        if (( width > 25 )); then
+            (( left_width -= 22 ))
+        else
+            timestamp=''
+        fi
+
+        visible=${(%)identity}
+        if (( ${(m)#visible} + 4 > left_width )); then
+            identity=''
+            visible=''
+        fi
+        local -i directory_width=$(( left_width - ${(m)#visible} ))
+        if (( directory_width > 0 )); then
+            directory="%${directory_width}<…<${directory}%<<"
+        else
+            directory=''
+        fi
+
+        visible=${(%):-${identity}${directory}${timestamp}}
+        printf -v padding '%*s' "$(( width > ${(m)#visible} ? width - ${(m)#visible} : 0 ))" ''
+        print -r -- "%K{blue}%B%F{white}${identity}%F{green}${directory}%F{white}${padding}${timestamp}"$'%{\e[K%}%f%b%k'
+    }
+
+    PROMPT='$(prompt_header)'$'\n]] '
+fi
