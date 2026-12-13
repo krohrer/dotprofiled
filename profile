@@ -7,10 +7,15 @@ then
     export PATH=/opt/local/bin:/opt/local/sbin:$PATH
 fi
 
+# Setting environment for Opam (OCaml package manager)
+which opam && eval `opam config env`
+
 # RSync stuff
 export RSYNC_RSH=$(which ssh)
 
 export DISPLAY=:0.0
+
+export LANG="en_US.UTF-8"
 
 # COLORED OUTPUT
 ##############################################################################
@@ -20,8 +25,8 @@ export CLICOLOR=1
 
 # Colored ls in GNU *nix (use GNU fileutils from MacPorts for OS X):
 # I like COLORS! (May not be supported on all systems)
-eval `gdircolors -b ~/.profile.d/DIR_COLORS`
-alias ls="gls --color=auto"
+# eval `gdircolors -b ~/.profile.d/DIR_COLORS`
+# alias ls="gls --color=auto"
 export GREP_OPTIONS="--color"
 
 # OCAML
@@ -61,4 +66,13 @@ alias gff="git diff"
 
 alias x11="open -a X11 && export DISPLAY=:0.0"
 
+# HOMEBREW
+##############################################################################
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# OPAM
+##############################################################################
+test -r /Users/krohrer/.opam/opam-init/init.sh && . /Users/krohrer/.opam/opam-init/init.sh > /dev/null 2> /dev/null || true
+
+# Added by swiftly
+. '/Users/krohrer/.swiftly/env.sh'
