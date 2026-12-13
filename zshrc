@@ -71,3 +71,5 @@ if [[ $TERM != dumb ]]; then
 
     PROMPT='$(prompt_header)'$'\n]] '
 fi
+
+PROMPT=$'\n'$PROMPT
